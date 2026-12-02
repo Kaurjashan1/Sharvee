@@ -114,6 +114,24 @@ function checkout() {
   showToast('Redirecting to PayPal...');
 }
 
+function closePopup() {
+  document.getElementById('popupOverlay').classList.remove('show');
+  localStorage.setItem('sharvee_popup', 'shown');
+}
+
+function submitPopup(e) {
+  e.preventDefault();
+  closePopup();
+  showToast('🌸 Your free planner is on its way!');
+}
+
+// Show popup after 4 seconds (only once)
+setTimeout(() => {
+  if (!localStorage.getItem('sharvee_popup')) {
+    document.getElementById('popupOverlay').classList.add('show');
+  }
+}, 4000);
+
 // Init
 renderProducts();
 updateCart();
