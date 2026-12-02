@@ -56,10 +56,10 @@ function updateCart() {
   const count = cart.reduce((sum, c) => sum + c.qty, 0);
   const total = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
 
-  document.getElementById('cart-count').textContent = count;
-  document.getElementById('cart-total').textContent = `$${total.toFixed(2)}`;
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartTotal').textContent = total.toFixed(2);
 
-  const itemsEl = document.getElementById('cart-items');
+  const itemsEl = document.getElementById('cartItems');
   if (cart.length === 0) {
     itemsEl.innerHTML = '<div class="cart-empty">Your cart is empty</div>';
   } else {
@@ -77,12 +77,12 @@ function updateCart() {
 }
 
 function toggleCart() {
-  document.getElementById('cart-drawer').classList.toggle('open');
-  document.getElementById('cart-overlay').classList.toggle('open');
+  document.getElementById('cartDrawer').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
 }
 
 function toggleMenu() {
-  document.getElementById('mobile-menu').classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
 }
 
 function showToast(msg) {
