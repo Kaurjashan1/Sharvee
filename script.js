@@ -10,7 +10,7 @@ const products = [
 let cart = [];
 
 function renderProducts() {
-  const grid = document.getElementById('product-grid');
+  const grid = document.getElementById('productGrid');
   grid.innerHTML = products.map(p => `
     <div class="product-card">
       <div class="product-img">
@@ -55,13 +55,13 @@ function removeFromCart(id) {
 function updateCart() {
   const count = cart.reduce((sum, c) => sum + c.qty, 0);
   const total = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
-
-  document.getElementById('cart-count').textContent = count;
-  document.getElementById('cart-total').textContent = `$${total.toFixed(2)}`;
-
-  const itemsEl = document.getElementById('cart-items');
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartTotal').textContent = `$${total.toFixed(2)}`;
+  const itemsEl = document.getElementById('cartItems');
+  const footer = document.getElementById('cartFooter');
   if (cart.length === 0) {
-    itemsEl.innerHTML = '<div class="cart-empty">Your cart is empty</div>';
+    itemsEl.innerHTML = '<div class="cart-empty">Your cart is empty ✦</div>';
+    footer.style.display = 'none';
   } else {
     itemsEl.innerHTML = cart.map(c => `
       <div class="cart-item">
@@ -73,16 +73,17 @@ function updateCart() {
         <button class="cart-item-remove" onclick="removeFromCart(${c.id})">✕</button>
       </div>
     `).join('');
+    footer.style.display = 'block';
   }
 }
 
 function toggleCart() {
-  document.getElementById('cart-drawer').classList.toggle('open');
-  document.getElementById('cart-overlay').classList.toggle('open');
+  document.getElementById('cartDrawer').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
 }
 
 function toggleMenu() {
-  document.getElementById('mobile-menu').classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
 }
 
 function showToast(msg) {
@@ -107,7 +108,6 @@ function checkout() {
     showToast('Your cart is empty!');
     return;
   }
-  // Replace YOUR_USERNAME with your PayPal.me username when ready
   const paypalUrl = 'https://paypal.me/YOUR_USERNAME';
   const total = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
   window.open(`${paypalUrl}/${total.toFixed(2)}`, '_blank');
@@ -125,13 +125,11 @@ function submitPopup(e) {
   showToast('🌸 Your free planner is on its way!');
 }
 
-// Show popup after 4 seconds (only once)
 setTimeout(() => {
   if (!localStorage.getItem('sharvee_popup')) {
     document.getElementById('popupOverlay').classList.add('show');
   }
 }, 4000);
 
-// Init
 renderProducts();
 updateCart();
