@@ -39,8 +39,9 @@
   <ul class="nav-links">
     <li><a href="#shop">Shop</a></li>
     <li><a href="#freebies">Free Downloads</a></li>
+    <li><a href="#giftcards">Gift Cards</a></li>
+    <li><a href="#custom">Custom Orders</a></li>
     <li><a href="#about">About</a></li>
-    <li><a href="#newsletter">Newsletter</a></li>
   </ul>
   <div class="hamburger" onclick="toggleMenu()">
     <span></span><span></span><span></span>
@@ -50,74 +51,70 @@
 <div class="mobile-menu" id="mobileMenu">
   <a href="#shop" onclick="toggleMenu()">Shop</a>
   <a href="#freebies" onclick="toggleMenu()">Free Downloads</a>
+  <a href="#giftcards" onclick="toggleMenu()">Gift Cards</a>
+  <a href="#custom" onclick="toggleMenu()">Custom Orders</a>
   <a href="#about" onclick="toggleMenu()">About</a>
   <a href="#newsletter" onclick="toggleMenu()">Newsletter</a>
 </div>
 
+<!-- HERO -->
 <section class="hero">
-  <div class="hero-inner">
-    <p class="hero-tag">✦ Digital Planners & Templates ✦</p>
-    <h1>Plan your life<br><em>beautifully</em></h1>
-    <p>Thoughtfully designed digital planners, journals, and templates to help you organize your days with intention and elegance.</p>
-    <a href="#shop" class="btn">Shop Collection</a>
-    <a href="#freebies" class="btn btn-outline">Free Downloads</a>
+  <div class="hero-content">
+    <p class="hero-tag">✦ Digital Downloads ✦</p>
+    <h1>Plan beautifully.<br>Live intentionally.</h1>
+    <p class="hero-sub">Aesthetic digital planners & templates — instant download, made with love.</p>
+    <div class="hero-btns">
+      <a href="#shop" class="btn">Shop Now</a>
+      <a href="#freebies" class="btn-outline">Free Downloads</a>
+    </div>
   </div>
 </section>
 
+<!-- MARQUEE -->
 <div class="marquee-wrap">
   <div class="marquee-track">
-    <span>Digital Planners</span><span>✦</span>
-    <span>Daily Journals</span><span>✦</span>
-    <span>Study Templates</span><span>✦</span>
-    <span>Habit Trackers</span><span>✦</span>
-    <span>Budget Planners</span><span>✦</span>
-    <span>Instant Download</span><span>✦</span>
-    <span>Digital Planners</span><span>✦</span>
-    <span>Daily Journals</span><span>✦</span>
-    <span>Study Templates</span><span>✦</span>
-    <span>Habit Trackers</span><span>✦</span>
-    <span>Budget Planners</span><span>✦</span>
-    <span>Instant Download</span><span>✦</span>
+    <span>✦ Digital Planners</span>
+    <span>✦ Habit Trackers</span>
+    <span>✦ Weekly Overviews</span>
+    <span>✦ Monthly Calendars</span>
+    <span>✦ Goal Setting</span>
+    <span>✦ Instant Download</span>
+    <span>✦ Digital Planners</span>
+    <span>✦ Habit Trackers</span>
+    <span>✦ Weekly Overviews</span>
+    <span>✦ Monthly Calendars</span>
+    <span>✦ Goal Setting</span>
+    <span>✦ Instant Download</span>
   </div>
 </div>
 
-<section class="products" id="shop">
+<!-- SHOP -->
+<section class="shop" id="shop">
   <div class="section-title">
-    <p class="tag">✦ Our Collection ✦</p>
-    <h2>Digital Products</h2>
+    <p class="tag">✦ The Collection ✦</p>
+    <h2>Digital Planners</h2>
   </div>
   <div class="product-grid" id="productGrid"></div>
 </section>
 
+<!-- FREEBIES -->
 <section class="freebies" id="freebies">
   <div class="section-title">
-    <p class="tag">✦ Complimentary ✦</p>
+    <p class="tag">✦ On The House ✦</p>
     <h2>Free Downloads</h2>
   </div>
   <div class="freebie-grid">
     <div class="freebie-card">
-      <div class="freebie-icon">📋</div>
+      <div class="freebie-icon">📅</div>
       <h3>Weekly Overview</h3>
-      <p>A clean weekly layout to plan your tasks at a glance.</p>
-      <button class="free-btn" onclick="showToast('Downloading Weekly Overview...')">Download Free</button>
+      <p>A clean weekly layout to map your whole week at a glance. Completely free.</p>
+      <a href="#" class="btn-outline" onclick="showToast('🌸 Downloading your free planner!'); return false;">Download Free</a>
     </div>
     <div class="freebie-card">
-      <div class="freebie-icon">🎯</div>
-      <h3>Goal Setting Page</h3>
-      <p>Set your monthly goals and track your progress beautifully.</p>
-      <button class="free-btn" onclick="showToast('Downloading Goal Setting Page...')">Download Free</button>
-    </div>
-    <div class="freebie-card">
-      <div class="freebie-icon">✏️</div>
-      <h3>Study Notes Template</h3>
-      <p>Minimal lined template perfect for organized note-taking.</p>
-      <button class="free-btn" onclick="showToast('Downloading Study Notes...')">Download Free</button>
-    </div>
-    <div class="freebie-card">
-      <div class="freebie-icon">🌿</div>
-      <h3>Morning Routine</h3>
-      <p>Start your day intentionally with this gentle morning checklist.</p>
-      <button class="free-btn" onclick="showToast('Downloading Morning Routine...')">Download Free</button>
+      <div class="freebie-icon">✅</div>
+      <h3>Daily To-Do</h3>
+      <p>Simple daily checklist to keep you focused. Print or use digitally.</p>
+      <a href="#" class="btn-outline" onclick="showToast('🌸 Downloading your free daily list!'); return false;">Download Free</a>
     </div>
   </div>
 </section>
@@ -147,6 +144,160 @@
   </div>
 </section>
 
+<!-- GIFT CARDS -->
+<section class="giftcards" id="giftcards">
+  <div class="section-title">
+    <p class="tag">✦ For Someone Special ✦</p>
+    <h2>Digital Gift Cards</h2>
+    <p class="section-sub">Send a beautiful personalized gift card to someone you love 🎁</p>
+  </div>
+  <div class="giftcard-grid">
+    <div class="giftcard-card">
+      <div class="giftcard-preview">
+        <div class="gc-icon">🎀</div>
+        <div class="gc-name">Basic Gift Card</div>
+        <div class="gc-price-tag">$4.99</div>
+      </div>
+      <div class="giftcard-info">
+        <h3>Basic Gift Card</h3>
+        <p>A pretty digital card with their name and your personal message. Perfect for any occasion!</p>
+        <ul class="gc-features">
+          <li>✦ Custom name</li>
+          <li>✦ Personal message</li>
+          <li>✦ Choice of occasion</li>
+          <li>✦ Delivered as PDF</li>
+        </ul>
+        <button class="add-btn" onclick="openCustomForm('gift-basic')">Order Now — $4.99</button>
+      </div>
+    </div>
+    <div class="giftcard-card featured-gc">
+      <div class="gc-badge-top">Most Popular ★</div>
+      <div class="giftcard-preview">
+        <div class="gc-icon">🌸</div>
+        <div class="gc-name">Premium Gift Bundle</div>
+        <div class="gc-price-tag">$19.99</div>
+      </div>
+      <div class="giftcard-info">
+        <h3>Premium Gift Bundle</h3>
+        <p>Gift card + full planner bundle included! The perfect gift for a friend who loves to plan.</p>
+        <ul class="gc-features">
+          <li>✦ Custom name & message</li>
+          <li>✦ Full planner bundle included</li>
+          <li>✦ Choice of colour theme</li>
+          <li>✦ Beautifully designed card</li>
+        </ul>
+        <button class="add-btn" onclick="openCustomForm('gift-premium')">Order Now — $19.99</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOM ORDER -->
+<section class="custom-order" id="custom">
+  <div class="section-title">
+    <p class="tag">✦ Made Just For You ✦</p>
+    <h2>Custom Orders</h2>
+    <p class="section-sub">Want something unique? We'll make it exactly how you want it 🌸</p>
+  </div>
+  <div class="custom-inner">
+    <div class="custom-info">
+      <h3>What you can customize:</h3>
+      <ul class="custom-list">
+        <li>🎨 Any colour theme</li>
+        <li>📝 Your name on the cover</li>
+        <li>📅 Dated or undated</li>
+        <li>📄 Choose which pages to include</li>
+        <li>✨ Add a personal quote or motto</li>
+        <li>🎁 Gift wrapping message</li>
+      </ul>
+      <div class="custom-price">Starting from <strong>$15.00</strong></div>
+    </div>
+    <form class="custom-form" onsubmit="submitCustomOrder(event)">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="customName" placeholder="Jashan" required>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="customEmail" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Type of Order</label>
+        <select id="customType">
+          <option value="">Select...</option>
+          <option value="planner">Custom Planner</option>
+          <option value="journal">Custom Journal</option>
+          <option value="tracker">Custom Tracker</option>
+          <option value="gift">Gift Card</option>
+          <option value="bundle">Custom Bundle</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Colour Theme</label>
+        <select id="customColor">
+          <option value="">Select...</option>
+          <option value="blue">Blue 💙</option>
+          <option value="pink">Pink 🌸</option>
+          <option value="beige">Beige/Ivory 🤍</option>
+          <option value="mocha">Mocha 🤎</option>
+          <option value="lavender">Lavender 💜</option>
+          <option value="sage">Sage Green 🌿</option>
+          <option value="other">Something else</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Name to add on cover (optional)</label>
+        <input type="text" id="customCoverName" placeholder="e.g. Sarah's Planner">
+      </div>
+      <div class="form-group">
+        <label>Tell us what you want 🌸</label>
+        <textarea id="customMessage" rows="4" placeholder="Describe your dream planner! Any special pages, quotes, occasions..."></textarea>
+      </div>
+      <button type="submit" class="btn" style="width:100%">Send My Custom Order Request</button>
+      <p class="form-note">We'll reply within 24 hours with your quote and payment details 💌</p>
+    </form>
+  </div>
+</section>
+
+<!-- CUSTOM/GIFT MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-icon">🎁</div>
+    <h3 id="modalTitle">Gift Card Order</h3>
+    <form onsubmit="submitGiftOrder(event)">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="giftSender" placeholder="Your name" required>
+      </div>
+      <div class="form-group">
+        <label>Your Email</label>
+        <input type="email" id="giftEmail" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Recipient's Name</label>
+        <input type="text" id="giftRecipient" placeholder="Friend's name" required>
+      </div>
+      <div class="form-group">
+        <label>Occasion</label>
+        <select id="giftOccasion">
+          <option value="birthday">🎂 Birthday</option>
+          <option value="christmas">🎄 Christmas</option>
+          <option value="graduation">🎓 Graduation</option>
+          <option value="anniversary">💕 Anniversary</option>
+          <option value="justbecause">🌸 Just Because</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Your Message</label>
+        <textarea id="giftMessage" rows="3" placeholder="Write a sweet message..."></textarea>
+      </div>
+      <button type="submit" class="btn" style="width:100%">Place Gift Order 🎁</button>
+    </form>
+  </div>
+</div>
+
+<!-- ABOUT -->
 <section class="about" id="about">
   <div class="about-inner">
     <div class="about-img">
@@ -162,45 +313,46 @@
   </div>
 </section>
 
+<!-- NEWSLETTER -->
 <section class="newsletter" id="newsletter">
-  <h2>Join the community</h2>
-  <p>Get free templates, new arrivals and planning inspiration delivered to your inbox.</p>
+  <div class="section-title">
+    <p class="tag" style="color:var(--taupe)">✦ Stay Connected ✦</p>
+    <h2>Join the Community</h2>
+    <p>Get free downloads, new releases & planning tips straight to your inbox.</p>
+  </div>
   <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
-    <input type="email" placeholder="your@email.com" id="emailInput" required>
+    <input type="email" id="newsletterEmail" placeholder="your@email.com" required>
     <button type="submit">Subscribe</button>
   </form>
-  <p id="newsletter-thanks">✦ Thank you for joining Sharvee! ✦</p>
+  <p id="newsletter-thanks">Thank you for joining! 🌸</p>
 </section>
 
+<!-- FOOTER -->
 <footer>
   <p class="footer-logo">Sharvee</p>
-  <p>© 2026 Sharvee · Digital Planners & Templates · Made with ♡ in Winnipeg, Canada</p>
+  <p>© 2026 Sharvee. All rights reserved. ✦ Digital products are non-refundable.</p>
 </footer>
 
-<div class="cart-bar">
-  <button class="cart-btn" onclick="toggleCart()">
-    🛒 Cart <span class="cart-count" id="cartCount">0</span>
-  </button>
-</div>
-
+<!-- CART DRAWER -->
 <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
 <div class="cart-drawer" id="cartDrawer">
   <div class="cart-header">
     <h3>Your Cart</h3>
-    <button class="close-cart" onclick="toggleCart()">×</button>
+    <button onclick="toggleCart()">✕</button>
   </div>
-  <div class="cart-items" id="cartItems">
-    <div class="cart-empty">Your cart is empty ✦</div>
-  </div>
-  <div id="cartFooter" style="display:none">
-    <div class="cart-total">
-      <span>Total</span>
-      <span id="cartTotal">$0.00</span>
-    </div>
-    <button class="checkout-btn" onclick="showToast('Connect PayPal to process payments!')">Proceed to Checkout</button>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total">Total: $<span id="cartTotal">0.00</span></div>
+    <button class="btn" style="width:100%" onclick="checkout()">Checkout via PayPal</button>
   </div>
 </div>
 
+<!-- CART BUTTON -->
+<button class="cart-btn" onclick="toggleCart()">
+  🛒 <span id="cartCount">0</span>
+</button>
+
+<!-- TOAST -->
 <div class="toast" id="toast"></div>
 
 <script src="script.js"></script>
