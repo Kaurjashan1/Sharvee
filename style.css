@@ -125,6 +125,7 @@ section { padding: 5rem 2rem; }
 .about-img { aspect-ratio: 1; background: linear-gradient(135deg, var(--beige) 0%, var(--accent) 100%); display: flex; align-items: center; justify-content: center; }
 .about-img-inner { text-align: center; }
 .about-img-inner .big-letter { font-family: 'Cormorant Garamond', serif; font-size: 8rem; font-weight: 300; color: rgba(58,53,48,0.15); line-height: 1; }
+.about-logo { width: 75%; max-width: 320px; border-radius: 50%; }
 .about-text .tag { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--taupe); margin-bottom: 1rem; display: block; }
 .about-text h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 400; margin-bottom: 1rem; }
 .about-text p { font-size: 0.9rem; color: var(--dark-taupe); line-height: 1.9; font-weight: 300; }
