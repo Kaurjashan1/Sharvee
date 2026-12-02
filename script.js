@@ -10,7 +10,7 @@ const products = [
 let cart = [];
 
 function renderProducts() {
-  const grid = document.getElementById('product-grid');
+  const grid = document.getElementById('productGrid');
   grid.innerHTML = products.map(p => `
     <div class="product-card">
       <div class="product-img">
