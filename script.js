@@ -16,7 +16,7 @@ function renderProducts() {
       <div class="product-img">
         <div class="product-img-inner">
           <div class="pi-icon">${p.icon}</div>
-          <div class="pi">Jashify</div>
+          <div class="pi">Luminae</div>
         </div>
         ${p.badge ? `<span class="badge">${p.badge}</span>` : ''}
       </div>
