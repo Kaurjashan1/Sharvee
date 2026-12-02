@@ -45,7 +45,8 @@ nav {
 .hero p { font-size: 1rem; color: var(--dark-taupe); line-height: 1.8; max-width: 480px; margin: 0 auto 2.5rem; font-weight: 300; }
 .btn { display: inline-block; padding: 0.9rem 2.5rem; background: var(--charcoal); color: var(--ivory); text-decoration: none; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; transition: 0.3s; border: none; cursor: pointer; }
 .btn:hover { background: var(--dark-taupe); }
-.btn-outline { background: transparent; border: 1px solid var(--charcoal); color: var(--charcoal); margin-left: 1rem; }
+.btn-outline { display: inline-block; padding: 0.9rem 2.5rem; background: transparent; border: 1px solid var(--charcoal); color: var(--charcoal); text-decoration: none; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; transition: 0.3s; cursor: pointer; }
+.hero-btns .btn-outline { margin-left: 1rem; }
 .btn-outline:hover { background: var(--charcoal); color: var(--ivory); }
 
 /* MARQUEE */
