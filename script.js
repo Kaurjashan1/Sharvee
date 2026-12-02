@@ -10,7 +10,7 @@ const products = [
 let cart = [];
 
 function renderProducts() {
-  const grid = document.getElementById('productGrid');
+  const grid = document.getElementById('product-grid');
   grid.innerHTML = products.map(p => `
     <div class="product-card">
       <div class="product-img">
@@ -55,13 +55,13 @@ function removeFromCart(id) {
 function updateCart() {
   const count = cart.reduce((sum, c) => sum + c.qty, 0);
   const total = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
-  document.getElementById('cartCount').textContent = count;
-  document.getElementById('cartTotal').textContent = `$${total.toFixed(2)}`;
-  const itemsEl = document.getElementById('cartItems');
-  const footer = document.getElementById('cartFooter');
+
+  document.getElementById('cart-count').textContent = count;
+  document.getElementById('cart-total').textContent = `$${total.toFixed(2)}`;
+
+  const itemsEl = document.getElementById('cart-items');
   if (cart.length === 0) {
-    itemsEl.innerHTML = '<div class="cart-empty">Your cart is empty ✦</div>';
-    footer.style.display = 'none';
+    itemsEl.innerHTML = '<div class="cart-empty">Your cart is empty</div>';
   } else {
     itemsEl.innerHTML = cart.map(c => `
       <div class="cart-item">
@@ -73,17 +73,16 @@ function updateCart() {
         <button class="cart-item-remove" onclick="removeFromCart(${c.id})">✕</button>
       </div>
     `).join('');
-    footer.style.display = 'block';
   }
 }
 
 function toggleCart() {
-  document.getElementById('cartDrawer').classList.toggle('open');
-  document.getElementById('cartOverlay').classList.toggle('open');
+  document.getElementById('cart-drawer').classList.toggle('open');
+  document.getElementById('cart-overlay').classList.toggle('open');
 }
 
 function toggleMenu() {
-  document.getElementById('mobileMenu').classList.toggle('open');
+  document.getElementById('mobile-menu').classList.toggle('open');
 }
 
 function showToast(msg) {
@@ -108,6 +107,7 @@ function checkout() {
     showToast('Your cart is empty!');
     return;
   }
+  // Replace YOUR_USERNAME with your PayPal.me username when ready
   const paypalUrl = 'https://paypal.me/YOUR_USERNAME';
   const total = cart.reduce((sum, c) => sum + c.price * c.qty, 0);
   window.open(`${paypalUrl}/${total.toFixed(2)}`, '_blank');
@@ -125,11 +125,67 @@ function submitPopup(e) {
   showToast('🌸 Your free planner is on its way!');
 }
 
+// Show popup after 4 seconds (only once)
 setTimeout(() => {
   if (!localStorage.getItem('sharvee_popup')) {
     document.getElementById('popupOverlay').classList.add('show');
   }
 }, 4000);
 
+// === GIFT CARD & CUSTOM ORDER ===
+let currentGiftType = '';
+
+function openCustomForm(type) {
+  currentGiftType = type;
+  const title = type === 'gift-premium' ? 'Premium Gift Bundle — $19.99' : 'Basic Gift Card — $4.99';
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('show');
+}
+
+function submitGiftOrder(e) {
+  e.preventDefault();
+  const sender = document.getElementById('giftSender').value;
+  const email = document.getElementById('giftEmail').value;
+  const recipient = document.getElementById('giftRecipient').value;
+  const occasion = document.getElementById('giftOccasion').value;
+  const message = document.getElementById('giftMessage').value;
+
+  // Build PayPal link with note
+  const note = `Gift Card for ${recipient} (${occasion}) from ${sender} | ${message}`;
+  const price = currentGiftType === 'gift-premium' ? '19.99' : '4.99';
+  const paypalUrl = `https://paypal.me/YOUR_USERNAME/${price}`;
+  window.open(paypalUrl, '_blank');
+  closeModal();
+  showToast('🎁 Redirecting to payment — your gift card will be sent after!');
+  e.target.reset();
+}
+
+function submitCustomOrder(e) {
+  e.preventDefault();
+  const name = document.getElementById('customName').value;
+  const email = document.getElementById('customEmail').value;
+  const type = document.getElementById('customType').value;
+  const color = document.getElementById('customColor').value;
+  const coverName = document.getElementById('customCoverName').value;
+  const message = document.getElementById('customMessage').value;
+
+  // Build a mailto link so the customer's email opens with all details filled in
+  const subject = `Custom Order Request from ${name}`;
+  const body = `Hi Sharvee!%0A%0AName: ${name}%0AEmail: ${email}%0AOrder Type: ${type}%0AColour: ${color}%0ACover Name: ${coverName}%0A%0ADetails:%0A${message}`;
+  window.open(`mailto:your@email.com?subject=${subject}&body=${body}`, '_blank');
+  showToast('💌 Opening your email — we\'ll reply within 24 hrs!');
+  e.target.reset();
+}
+
+// Close modal on background click
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// Init
 renderProducts();
 updateCart();
