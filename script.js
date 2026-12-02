@@ -176,7 +176,7 @@ function submitCustomOrder(e) {
   // Build a mailto link so the customer's email opens with all details filled in
   const subject = `Custom Order Request from ${name}`;
   const body = `Hi Sharvee!%0A%0AName: ${name}%0AEmail: ${email}%0AOrder Type: ${type}%0AColour: ${color}%0ACover Name: ${coverName}%0A%0ADetails:%0A${message}`;
-  window.open(`mailto:your@email.com?subject=${subject}&body=${body}`, '_blank');
+  window.open(`mailto:sharveestudio@gmail.com?subject=${subject}&body=${body}`, '_blank');
   showToast('💌 Opening your email — we\'ll reply within 24 hrs!');
   e.target.reset();
 }
