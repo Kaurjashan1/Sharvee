@@ -145,6 +145,26 @@ footer .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.3re
 .toast { position: fixed; bottom: 5rem; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--charcoal); color: var(--ivory); padding: 0.8rem 2rem; font-size: 0.8rem; letter-spacing: 1px; opacity: 0; transition: 0.4s; pointer-events: none; z-index: 400; white-space: nowrap; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+/* TESTIMONIALS */
+.testimonials { background: var(--beige); }
+.testimonial-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; max-width: 1000px; margin: 0 auto; }
+.testimonial-card { background: var(--warm-white); border: 1px solid #e8e0d5; padding: 2rem; }
+.stars { color: #c9a96e; font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+.testimonial-card p { font-size: 0.88rem; color: var(--dark-taupe); line-height: 1.8; font-style: italic; margin-bottom: 1rem; }
+.testimonial-card span { font-size: 0.75rem; color: var(--taupe); letter-spacing: 1px; }
+
+/* EMAIL POPUP */
+.popup-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 500; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: 0.4s; }
+.popup-overlay.show { opacity: 1; pointer-events: all; }
+.popup { background: var(--warm-white); padding: 3rem 2.5rem; max-width: 420px; width: 90%; text-align: center; position: relative; }
+.popup-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1rem; cursor: pointer; color: var(--taupe); }
+.popup-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+.popup h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; margin-bottom: 0.5rem; color: var(--charcoal); }
+.popup p { font-size: 0.85rem; color: var(--dark-taupe); margin-bottom: 1.5rem; line-height: 1.6; }
+.popup input { width: 100%; padding: 0.9rem 1.2rem; border: 1px solid #e8e0d5; background: var(--ivory); font-family: 'Jost', sans-serif; font-size: 0.85rem; outline: none; margin-bottom: 0.8rem; color: var(--charcoal); }
+.popup button[type="submit"] { width: 100%; background: var(--charcoal); color: var(--ivory); border: none; padding: 0.9rem; font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; font-family: 'Jost', sans-serif; margin-bottom: 1rem; }
+.popup-skip { font-size: 0.75rem; color: var(--taupe); cursor: pointer; text-decoration: underline; }
+
 /* RESPONSIVE */
 @media (max-width: 768px) {
   nav { padding: 1rem 1.5rem; }
